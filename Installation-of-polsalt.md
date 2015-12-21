@@ -1,5 +1,12 @@
 # For users
 
+The following steps can be used to install the most update to date polsalt package for a user:
+
+   git clone https://github.com/saltastro/polsalt.git
+   cd polsalt
+   python setup.py build
+   python setup.py install
+
 # For Developers
 
 The development version of polsat can be downloaded from github and installed directory from the repository.   On github, we suggest the following steps.
