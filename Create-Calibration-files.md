@@ -23,5 +23,5 @@ Position angle zeropoints are measured by observing a known, non-variable polari
 
 ## polarization zeroptoing
 
-Observations of an unpolarized 
+Observations of an unpolarized standard are required in order measure the linear polarization zeropoint as a function wavelength.   These are required monthly.
 
