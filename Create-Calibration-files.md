@@ -17,9 +17,9 @@ Efficiency measurements are made by making observations with a lamp and can be d
 
 ## Position Angle
 
-The shape of the position angle is measured using the same data as the efficiency 
+The shape of the position angle is measured using the same data as the efficiency.  This can be measured only after major changes or on a scale of 6-12 months.
 
-Position angle zeropoints are measured by observing a known, non-variable polarized standard and correcting the observed position angle to the known value.    
+Position angle zeropoints are measured by observing a known, non-variable polarized standard and correcting the observed position angle to the known value.    This should be measured monthly. 
 
 ## polarization zeroptoing
 
