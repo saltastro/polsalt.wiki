@@ -1,5 +1,11 @@
 
-There are two calibration files that are needed including the instrumental position angle and efficiency calibration file.   These are currently stored in `polcal` files in the data/ directory.   The files currently have the format of wavelength, half wave plate efficiency, position angle, quarter wave plate efficiency.
+There are two calibration steps that are needed including the instrumental position angle and efficiency calibration file.   These are currently stored in `polcal` files in the data/ directory.   
+
+The files currently have the format of wavelength, half wave plate efficiency, position angle, quarter wave plate efficiency.  In the future, the files should have the following formats:  For files with multiple lines (for example wavelength dependance), they each should have their own file for each observation date they are made on.  So they should have the following format:
+    RSSpol_LinearCalibration_20151205.txt
+If they data are a single value which are measured regularly, they should be kept in their own file which are appended to with the format of observations date, value, and error.   
+    RSSpol_PAZeropoint.txt
+Each calibration that requires a separate observation to have their own file.  
 
 ## Efficiency
 
@@ -7,4 +13,11 @@ Efficiency measurements are made by making observations with a lamp and can be d
 
 ## Position Angle
 
+The shape of the position angle is measured using the same data as the efficiency 
+
 Position angle zeropoints are measured by observing a known, non-variable polarized standard and correcting the observed position angle to the known value.    
+
+## polarization zeroptoing
+
+Observations of an unpolarized 
+
