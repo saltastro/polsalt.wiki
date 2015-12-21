@@ -2,10 +2,10 @@
 
 The following steps can be used to install the most update to date polsalt package for a user:
 
-   git clone https://github.com/saltastro/polsalt.git
-   cd polsalt
-   python setup.py build
-   python setup.py install
+    git clone https://github.com/saltastro/polsalt.git
+    cd polsalt
+    python setup.py build
+    python setup.py install
 
 # For Developers
 
