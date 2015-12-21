@@ -20,6 +20,6 @@ The development version of polsat can be downloaded from github and installed di
     
    git remote add upstream https://github.com/saltastro/polsalt.git
 
-And then updates can be pull by:
+5.  Updates can be pulled by:
 
     git pull upstream master
