@@ -7,7 +7,9 @@ The development version of polsat can be downloaded from github and installed di
 1. Create your own fork of the repository
 
 2. Clone the repository into your own computer.  This should be the link from your github fork created from the saltastro repository.  For user `crawfordsm`, this would be the following command:
-     git clone https://github.com/crawfordsm/polsalt.git
+
+    git clone https://github.com/crawfordsm/polsalt.git
+
 
 3.  Install the repository in your own
 
