@@ -8,16 +8,16 @@ The development version of polsat can be downloaded from github and installed di
 
 2. Clone the repository into your own computer.  This should be the link from your github fork created from the saltastro repository.  For user `crawfordsm`, this would be the following command:
 
-    git clone https://github.com/crawfordsm/polsalt.git
+     git clone https://github.com/crawfordsm/polsalt.git
 
 3.  Install the repository in your own
 
-    cd polsalt
-    python setup.py develop
+     cd polsalt
+     python setup.py develop
 
 4.  As a shortcut to pull the latest updates, from this repository, you may want to add the following:
     
-    git remote add upstream https://github.com/saltastro/polsalt.git
+   git remote add upstream https://github.com/saltastro/polsalt.git
 
 And then updates can be pull by:
 
