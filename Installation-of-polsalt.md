@@ -21,6 +21,7 @@ The development version of polsat can be downloaded from github and installed di
 3.  Install the repository in your own
 
      cd polsalt
+
      python setup.py develop
 
 4.  As a shortcut to pull the latest updates, from this repository, you may want to add the following:
