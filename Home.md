@@ -1,4 +1,4 @@
 Welcome to the polsalt wiki!
 
-* [[Installation of _polsalt_]]
+* [[Installation of polsalt]]
 * [[Create Calibration files]]
