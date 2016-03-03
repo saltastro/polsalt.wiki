@@ -1,3 +1,5 @@
+In order to use polsalt, the [pysalt](https://github.com/saltastro/pysalt) package must be installed.   Currently, we suggest using the [Anaconda](https://www.continuum.io/downloads) package system for downloading and installing the dependent software especially if iraf is already installed.  This [script](https://github.com/saltastro/pysalt/wiki/Installing-with-Anaconda) includes instructions for installing pysalt along with anaconda. 
+
 # For users
 
 The following steps can be used to install the most update to date polsalt package for a user:
