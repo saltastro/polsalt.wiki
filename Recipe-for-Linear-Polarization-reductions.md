@@ -1,0 +1,30 @@
+Steps for reducing polarized data taken in the 'Linear-Hi' setting with Robert Stobie Spectrograph on the Southern African Large Telescope.   These are a description of the steps currently carried out by the `reducepoldata.py` script.  Currently the script has been verified to work with the red PG0900 observation.   These steps aren't necessarily what is needed for reduction of the data but are the steps run and required by the script.   
+
+### Basic CCD reductions (imred.py)
+
+Basic CCD reductions include overscan subtraction, gain correction, crosstalk correction, cosmic ray cleaning, and geometric corrections.   All of these steps can be run individual in the pysalt package.  
+
+### Creation of a wave map (specpolwavmap.py)
+
+The wave map is a 2-D map between pixel position and wavelength.  The program currently does the following steps:
+- Identify sets of data associated with each other.  These data should have the same configuration, taken on the same track, and have one arc associated with them. 
+- Split the data into the O+E bean.  A file called wollaston.txt contains the predicted pixel position of the middle of the O+E beams as a function of wavelength.  This value can then be used to estimate the row to split the images according to the configuration.
+- The steps below are run each on the O and E images: 
+ - Correct the image for distortion introduced by the beam splitter.  This uses the data in the wollaston.txt file to estimate how much the image should be shifted to correct curvature introduced by the beam splitter. 
+ - Wavelength identify the arc image.   Wavelength identification needs to be carried out manually on a single row.   Then the program needs to automatically identify other rows in the image.  
+ - Create a wavelength map.   This step uses the wavelength solution to determine the wavelength at every good pixel.  This step should also map out bad areas in the wavelength map either due to being off the edge of the slit or areas of overlap.  
+ - Apply the correction from the wollaston data to the wavemap so that it now has the same, original curvature of the data.
+- For each observation in the data set, apply the following corrections:
+ - Split the data into the O+E beams
+ - Add the wavemap to image
+ - Update the mask for bad areas. 
+
+### Apply corrections to the data
+
+### Extract the data
+
+### Create the raw stokes file
+
+### Create the final stokes file
+
+### Plot the data
