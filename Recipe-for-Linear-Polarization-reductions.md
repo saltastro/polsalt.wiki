@@ -46,6 +46,8 @@ The input file is a FITS file containing a 1D extracted spectrum with an e and o
 
 For each pair of stokes measurements, it produces an output FITS file now with two columns that are the intensity and difference for the pair measured as a function of wavelength and also includes the variance and bad pixel maps.  The output file is named as the target name_configuration number_wave plate positions_number of repeats.fits
 
-### Create the final stokes file
+### Create the final stokes file (specpolfinalstokes.py)
 
-### Plot the data
+Combine the raw stokes and apply the polarimetric calibrations
+
+### Plot the data (specpolview.py)
