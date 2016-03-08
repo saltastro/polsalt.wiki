@@ -23,7 +23,11 @@ The wave map is a 2-D map between pixel position and wavelength.  The program cu
 
 ### Extract the data
 
-### Create the raw stokes file
+### Create the raw stokes file (specpolrawstokes.py)
+
+The input file is a FITS file containing a 1D extracted spectrum with an e and o level includes the intensity, variance, and bad pixels as extracted from the 2D spectrum.
+
+For each pair of stokes measurements, it produces an output FITS file now with two columns that are the intensity and difference for the pair measured as a function of wavelength and also includes the variance and bad pixel maps.  The output file is named as the target name_configuration number_wave plate positions_number of repeats.fits
 
 ### Create the final stokes file
 
