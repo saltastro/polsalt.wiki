@@ -23,8 +23,21 @@ The wave map is a 2-D map between pixel position and wavelength.  The program cu
 - Find all configurations that are the same
 - Sum all images of the same configuration
 - Run specpolsignalmap on summed image
- -
-
+ - create a psf image
+ - create a skyflat image
+ - create a mask of bad areas including littrow ghost
+ - creata continuum map? `isbkgcont_orc` ?
+ - `maprow_od`? 
+ - return shift due to beam splitter distortion
+- set up wavelength binning
+- scrunch psf? 
+- Correct each image 
+ - background subtract the image
+   - use 2d background subtraction
+ - extract spectra 
+   - correct for guiding errors
+   - use optimal extract
+ - write out 1D spectra 
 
 
 ### Create the raw stokes file (specpolrawstokes.py)
