@@ -19,9 +19,13 @@ The wave map is a 2-D map between pixel position and wavelength.  The program cu
  - Add the wavemap to image
  - Update the mask for bad areas. 
 
-### Apply corrections to the data
+### Extract the data (specpolextract)
+- Find all configurations that are the same
+- Sum all images of the same configuration
+- Run specpolsignalmap on summed image
+ -
 
-### Extract the data
+
 
 ### Create the raw stokes file (specpolrawstokes.py)
 
