@@ -1,4 +1,3 @@
-
 There are currently three calibration steps needed to define the polarization calibration.   The required data is now stored in `polcal` files in the data/ directory.   
 
 The files currently have the format of wavelength, half wave plate efficiency, position angle, quarter wave plate efficiency.  In the future, the files should have the following formats:  For files with multiple lines (for example wavelength dependance), they each should have their own file for each observation date they are made on.  So they should have the following format:
@@ -38,12 +37,12 @@ Half-wave plate efficiency/axis measurements are made by making observations wit
 900 l/mm Red and Blue daytime efficiency runs (2015-COM-001)
  
 *Reduction:*  
-Polarization pipeline, with specpolfinalstokes flag:  
-HW_Cal_override = True  
-specpolfinalstokes will also override both corrections below produce stokes.fits files in instrumental coordinates.
+Polarization pipeline, with `specpolfinalstokes` flag:  
+`HW_Cal_override = True`  
+`specpolfinalstokes` will also override both corrections below, and will produce `stokes.fits` files in instrumental coordinates.
 
 *File creation:*  
-RSSpol_HW_Calibration.py  yyyymmdd  <blueeff_stokes.fits redeff_stokes.fits ...>  
+`RSSpol_HW_Calibration.py  yyyymmdd  <blueeff_stokes.fits redeff_stokes.fits ...>`  
 Creates a calibration file in the cwd, which may be copied to the pipeline data directory.
 
 ## Linear Polarization zeropoint (Instrumental Polarization)
@@ -65,12 +64,12 @@ Observations of an unpolarized standard are required in order measure the linear
 See, eg, 2015-2-COM-003.
  
 *Reduction:*  
-Polarization pipeline, with specpolfinalstokes flag:  
-Linear_PolZeropoint_override = True  
-specpolfinalstokes will produce stokes.fits files assuming zero instrumental polarization, in telescope coordinates (relative to the tracker x-y axis).
+Polarization pipeline, with `specpolfinalstokes` flag:  
+`Linear_PolZeropoint_override = True`  
+`specpolfinalstokes` will produce `stokes.fits` files assuming zero instrumental polarization, in telescope coordinates (relative to the tracker x-y axis).
 
 *File creation:*  
-RSSpol_ Linear_PolZeropoint.py  yyyymmdd  <blueunpol_stokes.fits redunpol_stokes.fits ...>  
+`RSSpol_ Linear_PolZeropoint.py  yyyymmdd  <blueunpol_stokes.fits redunpol_stokes.fits ...>`  
 Creates a calibration file in the cwd, which may be copied to the pipeline data directory.
 
 ## Position Angle zeropoint
@@ -88,13 +87,14 @@ The position angle zeropoint is measured by observing a known, non-variable pola
 Observation (300 or 900 l/mm, covering V or R-Band), Linear-Hi pattern, of one or more unpolarized standards. See, eg, 2015-2-COM-003.
 
 *Reduction:*  
-Polarization pipeline, with specpolfinalstokes flag:  
-PAZeropoint_override = True  
-specpolfinalstokes will produce stokes.fits files assuming zero PA offset, in equatorial coordinates
+Polarization pipeline, with `specpolfinalstokes` flag:  
+`PAZeropoint_override = True`  
+`specpolfinalstokes` will produce `stokes.fits` files assuming zero PA offset, in equatorial coordinates.
 
 *File creation:*  
-RSSpol_ Linear_PAZeropoint.py  yyyymmdd   <polstd1_stokes.fits polstd2_stokes.fits ...>  
+`RSSpol_ Linear_PAZeropoint.py  yyyymmdd   <polstd1_stokes.fits polstd2_stokes.fits ...>`  
 Prints out a single text line which may be added to the pipeline data directory current version.
+
 # Circular
 
 Circular polarization calibration files are still to be determined.
