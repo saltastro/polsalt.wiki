@@ -1,3 +1,17 @@
-Here are the steps necessary to reduce linear  polarimetric data from RSS with the polsalt package.  For the most part, the steps here are automatic with the minimum amount of interaction.  If you haven't installed polsalt, follow the [[Installation of Polsalt]] instructions to do so. 
+Here are the steps necessary to reduce linear  polarimetric data from RSS with the polsalt package.  For the most part, the steps here are automatic with the minimum amount of interaction.  If you haven't installed polsalt, follow the [[Installation of Polsalt]] instructions to do so. In addition, to installing the packages, you will need the scripts located in the `polsalt/scripts` package.
 
-1.  
+1.  Unpack your data in the same format it comes from SALT such that the raw data is inside a directory with the observing date in YYYYMMDD format.  So for example, your data would be sitting in a `20160708/raw/`.
+
+2.  Carry out the basic reductions and wavelenth calibration on your data
+      ```
+      python scripts/reducedata.py 20160708
+```
+
+      This will process the data through the basic reductions and also the wavelength calibration.  For the wavelength calibration, the `specidentify` interface will appear for you to identify lines.   We suggest doing the manual identification for the first row and once you are happy with the solution on that row and have saved it, the rest of the rows can be `auto-identified`.   The calibration step will occur twice (once for the O-beam and once for the E-beam).  Note: when this finishes, there may be a segmentation fault, but it has likely finished fine and that this is due to pyraf closing
+
+3. Apply the wavelength calibration to the images
+     ```
+       python scripts/correct_images.py w*fits
+```
+
+4. 
