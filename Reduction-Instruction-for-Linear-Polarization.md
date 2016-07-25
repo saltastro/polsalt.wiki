@@ -14,4 +14,17 @@ Here are the steps necessary to reduce linear  polarimetric data from RSS with t
        python scripts/correct_images.py w*fits
 ```
 
-4. 
+4. Extract the spectrum for each image.   Open one of the images in ds9 and determine the center row of the spectra in both the O- and E- beams as well as  the half-width of the extraction window.  
+       ```
+       python scripts/pol_extract.py cwmxgbpP20160708012*.fits --yo 272 --ye 238 --dy 5
+```
+
+5. Create the stokes files
+      ```
+      python scripts/pol_stokes.py
+```
+
+6. Plot the results.   
+     ```
+     python polsalt/specpolview.py *_stokes.fits 0.1 textplot
+```
