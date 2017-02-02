@@ -4,14 +4,14 @@ Here are the steps necessary to reduce linear  polarimetric data from RSS with t
 
 2.  Carry out the basic reductions and wavelenth calibration on your data
       ```
-      python scripts/reducedata.py 20160708
+      python scripts/reducepoldata.py 20160708
 ```
 
       This will process the data through the basic reductions and also the wavelength calibration.  For the wavelength calibration, the `specidentify` interface will appear for you to identify lines.   We suggest doing the manual identification for the first row and once you are happy with the solution on that row and have saved it, the rest of the rows can be `auto-identified`.   The calibration step will occur twice (once for the O-beam and once for the E-beam).  Note: when this finishes, there may be a segmentation fault, but it has likely finished fine and that this is due to pyraf closing
 
 3. Apply the wavelength calibration to the images
      ```
-       python scripts/correct_images.py w*fits
+       python scripts/correct_files.py w*fits
 ```
 
 4. Extract the spectrum for each image.   Open one of the images in ds9 and determine the center row of the spectra in both the O- and E- beams as well as  the half-width of the extraction window.  
@@ -26,5 +26,5 @@ Here are the steps necessary to reduce linear  polarimetric data from RSS with t
 
 6. Plot the results.   
      ```
-     python polsalt/specpolview.py *_stokes.fits 0.1 textplot
+     python polsalt/specpolview.py *_stokes.fits 100A textplot
 ```
