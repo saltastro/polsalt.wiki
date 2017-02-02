@@ -9,7 +9,7 @@ Here are the steps necessary to reduce linear  polarimetric data from RSS with t
 
       This will process the data through the basic reductions and also the wavelength calibration.  For the wavelength calibration, the `specidentify` interface will appear for you to identify lines.   We suggest doing the manual identification for the first row and once you are happy with the solution on that row and have saved it, the rest of the rows can be `auto-identified`.   The calibration step will occur twice (once for the O-beam and once for the E-beam).  Note: when this finishes, there may be a segmentation fault, but it has likely finished fine and that this is due to pyraf closing.
 
-3. The step above would have created a directory called `sci' in your `20160708' folder. In order to apply the wavelength calibration to the images, you need to be in this folder
+3. The step above would have created a directory called `sci` in your `20160708` folder. In order to apply the wavelength calibration to the images, you need to be in this folder
      ```
        python scripts/correct_files.py w*fits
 ```
