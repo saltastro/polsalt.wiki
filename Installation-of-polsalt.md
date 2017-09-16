@@ -1,14 +1,14 @@
-In order to use polsalt, the [pysalt](https://github.com/saltastro/pysalt) package must be installed.   Currently, we suggest using the [Anaconda](https://www.continuum.io/downloads) package system for downloading and installing the dependent software especially if iraf is already installed.  This [script](https://github.com/saltastro/pysalt/wiki/Installing-with-Anaconda) includes instructions for installing pysalt along with anaconda. 
+In order to use polsalt, the [pysalt](https://github.com/saltastro/pysalt) package must be installed.   Currently, we suggest using the [Anaconda](https://www.continuum.io/downloads) package system for downloading and installing the basic version especially if iraf is already installed.  This [script](https://github.com/saltastro/pysalt/wiki/Installing-with-Anaconda) includes instructions for installing pysalt along with anaconda. 
 
-# For users
+# Basic version
 
-The following steps can be used to install the most update to date polsalt package for a user:
+The following steps can be used to install original basic polsalt package for a user:
 
     pip install polsalt
 
-# For Developers
+# Beta version
 
-The development version of polsat can be downloaded from github and installed directory from the repository.   On github, we suggest the following steps.
+The current beta version of polsalt can be downloaded from github and installed directory from the repository.   On github, we suggest the following steps.
 
 1. Create your own fork of the repository
 
@@ -20,6 +20,8 @@ The development version of polsat can be downloaded from github and installed di
 3.  Install the repository in your own
 
      cd polsalt
+
+     setenv POLSALTDIR \`pwd\`
 
      python setup.py develop
 
