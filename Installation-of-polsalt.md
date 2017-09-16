@@ -21,9 +21,10 @@ The current beta version of polsalt can be downloaded from github and installed 
 
      cd polsalt
 
-     setenv POLSALTDIR \`pwd\`
-
      python setup.py develop
+
+     python dirprep.py 
+
 
 4.  As a shortcut to pull the latest updates, from this repository, you may want to add the following:
     
