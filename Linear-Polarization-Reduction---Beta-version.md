@@ -1,0 +1,1 @@
+Linear Polarization Reduction - Beta version
