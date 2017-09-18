@@ -16,7 +16,7 @@ in `20160708/raw/` (this will be used in YYYMMDD examples below, for clarity)
 ### The pipeline
 
 2. If desired (see below), copy any desired wavelength calibration database guesses
-`arcdb_mm_guess.txt` or fluxcal database files `calsp_cn_fluxdb.txt` into a
+`arcdb_mm_guess.txt` or fluxcal database files `fluxdb_calsp_cn.txt` into a
 `20160708/sci` directory.
 
 3. Carry out the polarimetric pipeline analysis on your data with
@@ -92,7 +92,7 @@ sci directory (see above), then making new fluxdb
 files from `ec` extraction files associated with CAL_SPST stars, checking 
 whether the configurations match, then multiplying I,Q,U by the sensitivity curve and 
 the variances by its square.  Fluxed stokes parameters are identified by FITS keyword 
-"CUNIT3".
+"CUNIT3", and a HISTORY line is added to the header.
 
 ### Analysis scripts
 
