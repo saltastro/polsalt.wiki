@@ -143,28 +143,28 @@ cycles of each rawstokes are included, since they may be different.
 For LINEAR-HI, even one cycle has redundancy, and each rawstokes may be compared with
 two of the others, for instance:
 
-```  Observation: WR30_c0_1
+Observation: WR30_c0_1
    Wavelengths flagged bad by linhi Chisq:    25
 
             HW   0  4    1  5    2  6    3  7  
    Chisq/dof:    0.89    1.23    1.08    0.72
-```
+
 Culling the 15 rawstokes:
 
 ```python script.py specpolfinalstokes.py WR*h04*.fits WR*h26*.fits WR*h37*.fits```
 
-```  Observation: WR30_c0_1__1_1
+Observation: WR30_c0_1__1_1
    Wavelengths flagged bad by linhi Chisq:    16
 
             HW   0  4    1  5    2  6    3  7  
    Chisq/dof:    0.73    0.00    0.73    0.73 
-```
+
 (All the chi-squares are now the same since only 3 different rawstokes are available.)
 The naming shows that the second rawstokes in the pattern, 15, is not used.
 
 5. specpolview.py.  Text and plot output of optionally binned data.
   
-```python script.py specpolview.py <*stokes.fits files> save='' bin=unbin ```
+```   python script.py specpolview.py <*stokes.fits files> save='' bin=unbin ```
 
 If more than one stokes file is listed, results will be overplotted, but an individual
 text output file for each is output.
@@ -179,7 +179,7 @@ save option:
     plot: A pdf plot file (also displayed) is saved, with three plots, intensity or Flambda,
         % degree of polarization, and PA in degrees.  An input is requested for optional scaling:
 
-        ```Optional scale (bottom-top, comma sep):```
+        Optional scale (bottom-top, comma sep):
 
         for instance, "80,180,2,3" plots PA between 80 and 100 degrees, and polarization 2-3%.
             Any values not given (though still comma separated) will be autoscaled.
@@ -194,7 +194,7 @@ bin option: (default unbinned)
 
 So, for instance
 
-``` python script.py specpolview.py WR113_c0_13_123_stokes.fits bin=20Aerrors save=textplot```
+```       python script.py specpolview.py WR113_c0_13_123_stokes.fits bin=20Aerrors save=textplot```
 
 6. specpolflux.py.  Do flux-calibration step.
 
@@ -211,8 +211,8 @@ and applies the flux calibrations to them.
 For instance
 
 ```python script.py specpolfilter.py B V R WR113_c0_13_123_stokes.fits```
-
-```WR113_c0_13_123_stokes.fits
+```
+WR113_c0_13_123_stokes.fits
 Filter     Q      Err         U      Err     
    B   -2.5559  0.0046     0.0563  0.0039  
    V   -2.6290  0.0024    -0.0162  0.0020  
