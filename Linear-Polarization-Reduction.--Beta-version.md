@@ -7,19 +7,21 @@ results, and do higher-level analysis. If you haven't installed polsalt, follow 
 the working directory 'polsalt' in step 3.  The pipeline script "reducepoldata_sc.py"
 is in the polsalt/scripts directory.
 
-1. Unpack your data in the same format it comes from SALT such
+#### 1. Unpack your data  
+in the same format it comes from SALT such
 that the raw data is inside a directory with the observing date
 in YYYYMMDD format. Copy the reducepoldata_sc.py script into the directory
 that contains your YYYYMMDD directories.  For example, your data might be sitting
 in `20160708/raw/` (this will be used in YYYMMDD examples below, for clarity)  
 
-### The pipeline
-
-2. If desired (see below), copy any desired wavelength calibration database guesses
-`arcdb_mm_guess.txt` or fluxcal database files `fluxdb_calsp_cn.txt` into a
+#### 2. If desired (see below)  
+copy any desired wavelength calibration database guesses
+`arcdb_mm_guess.txt` or fluxcal database files `calsp_cn_fluxdb.txt` into a
 `20160708/sci` directory.
 
-3. Carry out the polarimetric pipeline analysis on your data with
+### The pipeline
+
+#### 3. Carry out the polarimetric pipeline analysis on your data with
 
 ```python reducepoldata_sc.py 20160708 ```
 
@@ -92,7 +94,7 @@ sci directory (see above), then making new fluxdb
 files from `ec` extraction files associated with CAL_SPST stars, checking 
 whether the configurations match, then multiplying I,Q,U by the sensitivity curve and 
 the variances by its square.  Fluxed stokes parameters are identified by FITS keyword 
-"CUNIT3", and a HISTORY line is added to the header.
+"CUNIT3".
 
 ### Analysis scripts
 
@@ -103,7 +105,7 @@ routines in the scripts directory.  Just cd to the sci directory and execute
 
 (the script.py routine was copied to the sci directory by reducepoldata_sc)
 
-4. specpolfinalstokes.py.  Data culling.
+#### 4. specpolfinalstokes.py.  Data culling.
 
 This is available as a stand-alone script so that it may be re-executed to experiment
 with culling rawstokes input to improve systematic errors.  During its execution in the
@@ -127,8 +129,9 @@ to allow "voting").  The second two columns list the mean chi-square for each ra
 after CR culling.  Here you see that one rawstokes, the second "04", is elevated above the
 expected for this readout mode.  The data may be re-reduced leaving out 04, cycle 2 via:
 
-```python script.py specpolfinalstokes.py WR*h04_01.fits WR*h04_03.fits WR*h26*.fits
+```python script.py specpolfinalstokes.py WR*h04_01.fits WR*h04_03.fits WR*h26*.fits```
 
+```
   Observation: WR113_c0_13_123
                   culled      mean chisq  
          HW      04     26     04     26
@@ -141,28 +144,28 @@ which now gives more expected values.  The naming of the culled result now gives
 cycles of each rawstokes are included, since they may be different.
 
 For LINEAR-HI, even one cycle has redundancy, and each rawstokes may be compared with
-two of the others, for instance:
+two of the others, for instance:  
+```
+  Observation: WR30_c0_1  
+   Wavelengths flagged bad by linhi Chisq:    25  
 
-Observation: WR30_c0_1
-   Wavelengths flagged bad by linhi Chisq:    25
-
-            HW   0  4    1  5    2  6    3  7  
-   Chisq/dof:    0.89    1.23    1.08    0.72
-
+            HW   0  4    1  5    2  6    3  7    
+   Chisq/dof:    0.89    1.23    1.08    0.72  
+```
 Culling the 15 rawstokes:
 
 ```python script.py specpolfinalstokes.py WR*h04*.fits WR*h26*.fits WR*h37*.fits```
+```
+  Observation: WR30_c0_1__1_1  
+   Wavelengths flagged bad by linhi Chisq:    16  
 
-Observation: WR30_c0_1__1_1
-   Wavelengths flagged bad by linhi Chisq:    16
-
-            HW   0  4    1  5    2  6    3  7  
-   Chisq/dof:    0.73    0.00    0.73    0.73 
-
+            HW   0  4    1  5    2  6    3  7    
+   Chisq/dof:    0.73    0.00    0.73    0.73   
+```
 (All the chi-squares are now the same since only 3 different rawstokes are available.)
 The naming shows that the second rawstokes in the pattern, 15, is not used.
 
-5. specpolview.py.  Text and plot output of optionally binned data.
+#### 5. specpolview.py.  Text and plot output of optionally binned data.
   
 ```   python script.py specpolview.py <*stokes.fits files> save='' bin=unbin ```
 
@@ -196,7 +199,7 @@ So, for instance
 
 ```       python script.py specpolview.py WR113_c0_13_123_stokes.fits bin=20Aerrors save=textplot```
 
-6. specpolflux.py.  Do flux-calibration step.
+#### 6. specpolflux.py.  Do flux-calibration step.
 
 ```python script.py specpolflux.py <*stokes.fits>```
 
@@ -204,7 +207,7 @@ Looks in the current directory for flux standard data and creates a fluxdb file,
 looks in the current directory for fluxdb configurations that match the listed stokes files,
 and applies the flux calibrations to them.
 
-7. specpolfilter.py.  Compute synthetic filter polarization results for listed filters
+#### 7. specpolfilter.py.  Compute synthetic filter polarization results for listed filters
 
 ```python script.py specpolfilter.py <filters> <*stokes.fits>```
 
