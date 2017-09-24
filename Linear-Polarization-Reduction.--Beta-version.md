@@ -14,8 +14,8 @@ in YYYYMMDD format. Copy the reducepoldata_sc.py script into the directory
 that contains your YYYYMMDD directories.  For example, your data might be sitting
 in `20160708/raw/` (this will be used in YYYMMDD examples below, for clarity)  
 
-#### 2. If desired (see below)  
-copy any desired wavelength calibration database guesses
+#### 2.  Copy calibration database files.
+If desired (see below) copy any desired wavelength calibration database guesses
 `arcdb_mm_guess.txt` or fluxcal database files `calsp_cn_fluxdb.txt` into a
 `20160708/sci` directory.
 
