@@ -1,3 +1,9 @@
+[Unpack your data](#1)  
+[Copy calibration database files](#2)  
+[Carry out the polarimetric pipeline analysis](#3)  
+[Analysis scripts](#4)  
+[Release Notes](#release)  
+
 Here are the steps necessary to reduce linear polarimetric data
 from RSS with the "Beta" version of the polsalt package. The initial reduction
 to calibrated Stokes fits files is automated with the minimum amount of interaction. 
@@ -7,6 +13,8 @@ results, and do higher-level analysis. If you haven't installed polsalt, follow 
 the working directory 'polsalt' in step 3.  The pipeline script "reducepoldata_sc.py"
 is in the polsalt/scripts directory.
 
+<a name="1">
+
 #### 1. Unpack your data  
 in the same format it comes from SALT such
 that the raw data is inside a directory with the observing date
@@ -14,12 +22,16 @@ in YYYYMMDD format. Copy the reducepoldata_sc.py script into the directory
 that contains your YYYYMMDD directories.  For example, your data might be sitting
 in `20160708/raw/` (this will be used in YYYMMDD examples below, for clarity)  
 
-#### 2.  Copy calibration database files.
+<a name="2">
+
+#### 2. Copy calibration database files.
 If desired (see below) copy any desired wavelength calibration database guesses
 `arcdb_mm_guess.txt` or fluxcal database files `calsp_cn_fluxdb.txt` into a
 `20160708/sci` directory.
 
 ### The pipeline
+
+<a name="3">
 
 #### 3. Carry out the polarimetric pipeline analysis on your data with
 
@@ -95,6 +107,8 @@ files from `ec` extraction files associated with CAL_SPST stars, checking
 whether the configurations match, then multiplying I,Q,U by the sensitivity curve and 
 the variances by its square.  Fluxed stokes parameters are identified by FITS keyword 
 "CUNIT3".
+
+<a name="4">
 
 ### Analysis scripts
 
@@ -221,3 +235,9 @@ Filter     Q      Err         U      Err
    V   -2.6290  0.0024    -0.0162  0.0020  
    R   -2.5217  0.0019    -0.0305  0.0015  
 ```
+
+<a name="release">
+
+### Release Notes
+
+TBS 
