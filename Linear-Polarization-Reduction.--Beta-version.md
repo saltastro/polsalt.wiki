@@ -241,10 +241,13 @@ text output file for each is output.
   *text*: A text file, labeled `<stokesfile name>_<bin>.txt` is saved, containing columns with binned data:  
   ``` Wavelen Intensity/Flambda  % Q  % U  % Q Err  % U Err  % P  PA   % P Err  PA  Err```
 
-  *plot*: A pdf plot file (also displayed) is saved, with three plots, intensity or Flambda  (unbinned), and two polarization plots (binned), depending on the "type" option below (default %P and PA).  An input is requested for optional scaling:  
+  *plot*: A pdf plot file (also displayed) is saved, with three plots, intensity or Flambda  (unbinned), and two polarization plots (binned), depending on the "type" option below (default %P and PA).  An input
+is requested for optional yscaling of the polarization plots, followed by optional wavelength scaling of all:  
   ```Optional scale (bottom-top, comma sep):```  
 
-  for instance, "80,180,2,3" plots PA between 80 and 100 degrees, and polarization 2-3%. Any values not given (though still comma separated) will be autoscaled.  
+  for instance, "80,180,2,3,4500,5000" plots PA between 80 and 100 degrees, and polarization 2-3%, for
+wavelengths between 4500 and 5000 Angstroms.  Any values not given (though still comma separated)
+will be autoscaled.  
 
   *textplot*: both *text* and *plot*  
 
@@ -308,11 +311,19 @@ Filter     Q      Err         U      Err
 
 ### Release Notes
 
-**20171226**  
-   Error analysis (all routines) now includes resampling covariance, which makes the  photon-limited chi-square come out to be 1.  
-   Wavemap now falls back to straight spectra if the specid result is too noisy.  
-   Large specpolextract_sc update to support target/comparison extraction.  
-   Multi-cycle averaging in specpolfinalstokes is now done on normalized stokes basis, to 
+**20171226**
+
+   - Error analysis (all routines) now includes resampling covariance, which makes the
+        photon-limited chi-square come out to be 1.  
+   - Wavemap now falls back to straight spectra if the specid result is too noisy.  
+   - Large specpolextract_sc update to support target/comparison extraction.  
+   - Multi-cycle averaging in specpolfinalstokes is now done on normalized stokes basis, to
         avoid coupling of mean syserr into polarimetric spectral features.  
-   Added specpolview "connect" (=hist) and "type" (=Iqu) options.  Moved "errors" to be 
-        a proper separate option.  
+   - Added specpolview "connect" (=hist) and "type" (=Iqu) options.  Moved "errors" to be
+        a proper separate option.
+
+**20180315**
+  
+   - imred uses new version of mosaicing and CCD geometry parameters, correcting errors which
+        led to faulty mosaicing for column binning other than 2.    
+   - Added optional wavelength scale specification in specpolview.
