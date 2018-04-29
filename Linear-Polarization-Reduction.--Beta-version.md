@@ -327,3 +327,9 @@ Filter     Q      Err         U      Err
    - imred uses new version of mosaicing and CCD geometry parameters, correcting errors which
         led to faulty mosaicing for column binning other than 2.    
    - Added optional wavelength scale specification in specpolview.
+
+**20180429**
+
+   - to RSSpol_LinearPAZeropoint add 20180410_v01 120.0, based on 20180427 HD298383 data,
+        provisional calibration after large change due to waveplate mechanism work
+   - update specpolfinalstokes to use dated PAZeropoint 
