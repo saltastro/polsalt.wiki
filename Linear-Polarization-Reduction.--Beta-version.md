@@ -332,4 +332,11 @@ Filter     Q      Err         U      Err
 
    - to RSSpol_LinearPAZeropoint add 20180410_v01 120.0, based on 20180427 HD298383 data,
         provisional calibration after large change due to waveplate mechanism work
-   - update specpolfinalstokes to use dated PAZeropoint 
+   - update specpolfinalstokes to use dated PAZeropoint
+
+**20191021**
+
+   - update specpolwavmap, specpolsplit to allow for odd number of rows in mosaic
+   - update specpolwavmap to allow use of two simultaneous different arcs
+   - added capability for multi-iteration exposures
+   - update specpolview to allow decimal Ang in binning
