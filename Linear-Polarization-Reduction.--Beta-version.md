@@ -340,3 +340,11 @@ Filter     Q      Err         U      Err
    - update specpolwavmap to allow use of two simultaneous different arcs
    - added capability for multi-iteration exposures
    - update specpolview to allow decimal Ang in binning
+
+**20191211**
+
+   - split specpolextract into separate correction, spectrum pieces to make optional
+        specification of extraction windows using GUI easier
+   - extraction improvements including docomp option, cr handling, spectrum location
+   - update specpolrawstokes, finalstokes to use mean TELPA to increase PA precision
+   - allow for correction of amplifier gains in extraction to improve flux cals
