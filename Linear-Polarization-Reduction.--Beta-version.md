@@ -348,3 +348,8 @@ Filter     Q      Err         U      Err
    - extraction improvements including docomp option, cr handling, spectrum location
    - update specpolrawstokes, finalstokes to use mean TELPA to increase PA precision
    - allow for correction of amplifier gains in extraction to improve flux cals
+
+**20200123**
+
+   - allow splitting of multiple block-visits to same target
+   - uploaded rssmaptools module, left out of previous submission
