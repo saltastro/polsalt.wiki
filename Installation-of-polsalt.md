@@ -17,7 +17,7 @@ The current beta version of polsalt can be downloaded from github and installed 
     git clone https://github.com/crawfordsm/polsalt.git
 
 
-3.  Install the repository in your own
+3.  Install the repository on your own laptop
 
      cd polsalt
 
