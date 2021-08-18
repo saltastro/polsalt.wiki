@@ -1,4 +1,4 @@
-In order to use polsalt, the [pysalt](https://github.com/saltastro/pysalt) package must be installed. Users have found it difficult to install the polSALT software due to the different installation recipes of pySALT based on OS and dependencies. We have created a Docker environment to simplify the installation process and this is **_currently the recommended method we now advise users to go with_**; the docker installation instructions can be found here. 
+In order to use polsalt, the [pysalt](https://github.com/saltastro/pysalt) package must be installed. Users have found it difficult to install the polSALT software due to the different installation recipes of pySALT based on OS and dependencies. We have created a Docker environment to simplify the installation process and this is **_currently the recommended method we now advise users to go with_**; [the polSALT docker installation instructions can be found here](https://github.com/saltastro/polsalt/wiki/polSALT-docker-installation-instructions-(RECOMMENDED):). 
 
 # Basic version
 
