@@ -6,7 +6,6 @@ The beta version of polsalt (currently available on github) and pySALT version 0
 * Install the Docker container using `sudo apt install docker.io`
 * Create a folder where the SALT FITS files will be placed: `mkdir /home/<username>/fits`
 * Copy the FITS files you want to reduce to this folder.
-* On your local machine run the following in a terminal: `xhost +`
 * Run the Docker container using the command: `sudo bash polsalt-run.sh`
   * Download the polsalt-run.sh [here](https://cloudcape.saao.ac.za/index.php/s/x8ukcaPPIRez6pt)
 * Once in the Docker container, you will find the polsalt directory, and this is where the software is installed.
