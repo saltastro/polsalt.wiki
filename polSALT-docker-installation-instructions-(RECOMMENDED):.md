@@ -1,3 +1,5 @@
+The beta version of polsalt (currently available on github) and pySALT version 0.5 have been installed on this docker.
+
 # Installation on Ubuntu:
 
 * In a terminal, type `sudo apt update`
