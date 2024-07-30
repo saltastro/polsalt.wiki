@@ -9,5 +9,5 @@ FOV position
 
 The paper can be download at [https://doi.org/10.1117/12.3017792](https://doi.org/10.1117/12.3017792)
 
-Or download a copy of the the paper pdf => [SPIE_paper.pdf](https://github.com/user-attachments/files/16427124/130962Q.pdf)
+Or download a copy of the paper pdf here => [SPIE_paper.pdf](https://github.com/user-attachments/files/16427124/130962Q.pdf)
 
