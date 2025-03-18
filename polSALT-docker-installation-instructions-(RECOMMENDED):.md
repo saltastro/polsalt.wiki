@@ -7,8 +7,8 @@ The Beta and Gamma versions of polSALT (currently available on github) and pySAL
 * Create a folder where the SALT FITS files will be placed: `mkdir /home/<username>/fits`
 * Copy the FITS files you want to reduce to this folder.
 * Run the Docker container using the command: `sudo bash polsalt-run.sh`
-  * **Beta version**: Download the polsalt-run.sh [here](https://cloudcape.saao.ac.za/index.php/s/O5R4RRJCS1cTogk)
-  * **Gamma version with PG0700 capabilities**: Download the polsalt-run_gamma.sh [here](https://cloudcape.saao.ac.za/index.php/s/ONJvtDWJknAl8Bs)
+  * **Beta version:** Download the polsalt-run.sh [here](https://cloudcape.saao.ac.za/index.php/s/O5R4RRJCS1cTogk)
+  * **Gamma version:** Download the polsalt-run_gamma.sh [here](https://cloudcape.saao.ac.za/index.php/s/ONJvtDWJknAl8Bs)
 * Once in the Docker container, you will find the polsalt directory, and this is where the software is installed.
 * Run the following command: 
 `cp /polsalt/scripts/reducepoldata_sc.py /polsalt/scripts/personal/reducepoldata_sc.py` 
