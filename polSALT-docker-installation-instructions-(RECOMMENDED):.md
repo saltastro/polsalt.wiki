@@ -1,4 +1,4 @@
-The Beta and Gamma versions of polSALT (currently available on github) and pySALT version 0.5 have been installed on this docker.
+The Beta and Gamma versions of polSALT (currently available on GitHub) and pySALT version 0.5 have been installed on this Docker. The Gamma version includes the PG0900 support for the new calibration and now also enables data reduction for science data taken with the PG0700 grating.
 
 # Installation on Ubuntu:
 
