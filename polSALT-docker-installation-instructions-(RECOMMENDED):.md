@@ -1,4 +1,4 @@
-The beta version of polsalt (currently available on github) and pySALT version 0.5 have been installed on this docker.
+The Beta and Gamma versions of polSALT (currently available on github) and pySALT version 0.5 have been installed on this docker.
 
 # Installation on Ubuntu:
 
