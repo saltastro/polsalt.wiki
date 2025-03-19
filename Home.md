@@ -7,4 +7,6 @@ Welcome to the polsalt wiki!
 * [[Recipe for Linear Polarization reductions.  Basic version]]
 * [[Reduction Instruction for Linear Polarization.  Basic version]]
 * [[Linear Polarization Reduction.  Beta version]]
+* [[Linear Polarization Reduction.  Gamma version]]
+
 * [[The SPIE paper: Investigating the pupil dependence of the polarimetric sensitivity on SALT]]
