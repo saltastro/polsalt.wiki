@@ -1,9 +1,9 @@
-[Unpack your data](#1)
-[Copy calibration database files](#2)
-[Carry out the polarimetric pipeline analysis](#3)
-[Recalibrate old PG0900 data](#4)
-[Analysis scripts](#5)
-[PG0900 Calibration performance](#6)
+[Unpack your data](#1)  
+[Copy calibration database files](#2)  
+[Carry out the polarimetric pipeline analysis](#3)  
+[Recalibrate old PG0900 data](#4)  
+[Analysis scripts](#5)  
+[PG0900 Calibration performance](#6)  
 [Release Notes](#release)
 
 Here are the steps necessary to reduce linear polarimetric data
@@ -144,13 +144,14 @@ A log and the recalibrated raw and final stokes fits files will be placed in a s
 directory under the date(s).  If that directory already exists, the user will be asked if it is ok to
 overwrite data there (to allow for recals of other objects).  The above example follows:
 
+```
  dateobs   scifile                  newfile                       obsaccPA   err   newaccPA   err
  20240417 WR031_c0_123_stokes.fits     WR031_123_stokes.fits   0.287   0.049     0.199   0.054
 
  mean accPA median    rms     std
  oldcal     0.287    0.287    0.000
  newcal     0.199    0.199    0.000
-
+```
 The "accPA" outputs list the assessed PA calibration accuracy (see Calibration Performance below)
 in degrees for the old ("obs") and new calibration for the observation date(s) and the mean at
 the end lists the mean over all recaled observations and the standard deviation among the
