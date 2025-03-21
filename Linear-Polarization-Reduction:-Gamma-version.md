@@ -71,14 +71,14 @@ the pipeline, renaming it to `arcdb_mm_guess.txt` as a wavcal guess for arc imag
 It will be used as a first guess in the O-beam, which will now go quite fast.
 
 For each spectropolarimetric image file Cosmic Ray rejection is now done (now that the
-beams are split), and a new file "wmxgbPp.." is saved, which has the beams split
+beams are split), and a new file "wmxgbpP.." is saved, which has the beams split
 and a wavelength map plane added.  We typically see about 25 CRs/sec of exposure.
 
 3.3 specpolextract_sc.py.  For each spectropolarimetric image, each beam is corrected for
 beamsplitter distortion and tilt using the brightest spectrum in the image and saved as a
 "cwmxgbPp.." file.  Now, using the wavmap
 plane, the sky and spectrum is extracted vs wavelength and the extracted O and E
-spectra stored as a 1D "image" on a linear wavelength scale in a "ecwmxgbPp.."
+spectra stored as a 1D "image" on a linear wavelength scale in a "ecwmxgbpP.."
 file.  The science object is the brightest signal within a "locate" window along the slit.  The
 default locate window is the whole slit: (-120,120) arcsec, but it may be
 changed in the reducepoldata_sc script, if desired.  The object spectrum is then extracted
@@ -99,25 +99,65 @@ WR031, first configuration, waveplate position pair 2 and 6, second cycle of
 waveplate pattern.
 
 3.5 polfinalstokes.py.  Associates raw stokes files with an object, configuration,
-and waveplate pattern.  Combines multiple cycles, culling spikes, and evaluating a
-"sys %err" and a "chi-square" for each waveplate pair.  For LINEAR-HI waveplate
-patterns, an additional chi-square estimate is made for each waveplate pair by
-comparing with the others.  "sys %err" should be within +/-0.03% and Chi-square should be
-comparable to 1 (less than 2-3).  If one gets significantly larger numbers, see below for
-"data culling advice".
+and waveplate pattern.  First, a summary of the calibration files is printed:
+```
+  PA type: Equatorial
+  PolCal Model: 20231221
+  Heffcal: Moving Baffle OK
+  Heffcal: RSSpol_Heff_PG0900_20061030_v01.txt
+  Heffcal: poleff/et21b_moon0 c0,cy1,cx1_shtrcor_qucor_pacor 20241015
+  Heffcal: pacor    20250217_pacalcorrect.txt
+  TelPolZeropoint: RSSpol_Linear_TelZeropoint_20061030_v01.txt
+  PAZeropoint: RSSpol_Linear_PAZeropoint.txt 20180410_v01 120.0
+```
+This also goes in the fits header HISTORY of the result. A summary of the track information
+for each rawstokes is then printed out, mainly for debugging purposes in case there are
+problems with the track illumination correction for the PG0900 advanced calibration.
+Multiple cycles are combined, culling spikes, evaluating a "sys %err" and a "chi-square"
+for each waveplate pair:
+```
+                culled      sys %err      mean chisq      pair f21
+         HW    04   26      04      26      04    26        04      26
+   cycle  1:    8    9   0.089  -0.055    1.03  1.10     1.137   1.072
+   cycle  2:   13    3  -0.009   0.016    1.13  1.08     0.929   0.972
+   cycle  3:    3    5  -0.080   0.040    1.23  1.32     1.096   1.036
+    net    :    0    0   0.040   0.023    1.13  1.16
+
+  Estimated sys %error: 0.033%
+  Mean Chisq:           1.15
+  Resid cal PA ripple:  0.199 +/-  0.054 deg
+```
+For LINEAR-HI waveplate patterns, an additional chi-square estimate is made for each
+waveplate pair by comparing with the others.  "sys %err" should be within +/-0.1% and
+Chi-square should be comparable to 1 (less than 2-3).  If one gets significantly larger numbers,
+see below for "data culling advice".
 
 Now it evaluates the full pattern to get Q and U, and applies the polarimetric
 zero-point and the waveplate efficiency and axis calibrations to give the final stokes
 parameters, which are saved as `<object>_<cycles>_stokes.fits` files, i.e.
-WR031_123_stokes.fits for cycles #1-3, of WR113. These are again
+WR031_123_stokes.fits for cycles #1-3, of WR031. These are again
 unnormalized stokes parameters I,Q,U, with degree of polarization being Q/I and U/I.
 
 Finally, a flux calibration is applied by first finding existing fluxdb files in the
-sci directory (see above), then making new fluxdb files from `ec` extraction files
+sci directory:
+```
+    Existing Fluxdb:
+ no  OBJECT  DATE-OBS  GRATING GR-ANGLE CAMANG
+--- ------- ---------- ------- -------- ------
+  1 HILT600 2022-03-17  PG0900   15.125  30.25
+
+    WR031_123_stokes.fits Fluxcal:
+    1 2022-03-17 fluxdb_HILT600_c1.txt
+```
+then making new fluxdb files from `ec` extraction files
 associated with CAL_SPST stars, checking whether the configurations match, then
 multiplying I,Q,U by the sensitivity curve and the variances by its square.  Fluxed
 stokes parameters are identified by FITS keyword "CUNIT3".  A flux- (or intensity-, if
-not fluxed) mean polarization and its errors are finally printed out.
+not fluxed) mean polarization and its errors are finally printed out:
+```
+ CATID  Tgt  Wave1   Wave2        %Q        %U   %Q_Err  %U_Err     %P       PA    %P_Err   PA_Err   Chisq Wavs Culls
+00000    0  4209.0  7271.0     1.4806   -2.4814  0.0025  0.0024   2.8896  150.412  0.0025    0.023     1.15  2943   41
+```
 
 <a name="4">
 
@@ -152,6 +192,7 @@ overwrite data there (to allow for recals of other objects).  The above example 
  oldcal     0.287    0.287    0.000
  newcal     0.199    0.199    0.000
 ```
+
 The "accPA" outputs list the assessed PA calibration accuracy (see Calibration Performance below)
 in degrees for the old ("obs") and new calibration for the observation date(s) and the mean at
 the end lists the mean over all recaled observations and the standard deviation among the
@@ -167,87 +208,61 @@ Just cd to the sci_gamma directory and execute
 
 ```<scripts python command>```
 
-#### 5. polfinalstokes.py.  Data culling.
+#### 5. polfinalstokes.py.  Data culling advice.
 
 This is available as a stand-alone script so that it may be re-executed to experiment
-with culling rawstokes input to improve systematic errors.  During its execution in the
-pipeline, "Syserr" and "chi-square" estimates based on comparison of redundant data are
-printed out.  For multiple cycles of either LINEAR or LINEAR-HI patterns, each raw-stokes
-in a cycle is compared with the mean of the others.
+with culling rawstokes input to improve systematic errors.  As noted above, During its
+execution in the pipeline, "Syserr" and "chi-square" estimates based on comparison of
+redundant data are printed out.  For multiple cycles of either LINEAR or LINEAR-HI
+patterns, each raw-stokesin a cycle is compared with the mean of the others.
 
-Here, for instance, for 3 LINEAR's from 20250315
+Here, for instance, for 3 LINEAR's from a problematic observation of WR097 on 20220715:
 
 ```
-polfinalstokes version: 20250315
-
-Configuration: c0
-  PA type: Equatorial
-  PolCal Model: 20231221
-  Heffcal: Moving Baffle OK
-  Heffcal: RSSpol_Heff_PG0900_20061030_v01.txt
-  Heffcal: poleff/et21b_moon0 c0,cy1,cx1_shtrcor_qucor_pacor 20241015
-  Heffcal: pacor    20250217_pacalcorrect.txt
-  TelPolZeropoint: RSSpol_Linear_TelZeropoint_20061030_v01.txt
-  PAZeropoint: RSSpol_Linear_PAZeropoint.txt 20180410_v01 120.0
-
- cy wp      TRKY       TRKX       MBY        MBX   minillum puparea pupnom
-  1 h04   -0.54270    0.21893    0.01438    0.00610  0.999  0.846
-  2 h04   -0.26354    0.02303    0.00776    0.00129  0.999  0.910
-  3 h04    0.02310   -0.16000    0.00096   -0.00323  0.999  0.913  0.925
-  1 h26   -0.40553    0.12039    0.01110    0.00366  0.999  0.883
-  2 h26   -0.12072   -0.07035    0.00437   -0.00101  0.999  0.923
-  3 h26    0.16898   -0.24658   -0.00250   -0.00536  0.999  0.904  0.916
-
-  Observation: WR031_123  Date: 20240417
-
                 culled      sys %err      mean chisq      pair f21
          HW    04   26      04      26      04    26        04      26
-   cycle  1:    8    9   0.089  -0.055    1.03  1.10     1.137   1.072
-   cycle  2:   13    3  -0.009   0.016    1.13  1.08     0.929   0.972
-   cycle  3:    3    5  -0.080   0.040    1.23  1.32     1.096   1.036
-    net    :    0    0   0.040   0.023    1.13  1.16
+   cycle  1:    8    7   0.052  -0.018    0.61  1.13     4.729   1.173
+   cycle  2:    0    6  -0.033   0.005   353.60  1.65     1.227   0.835
+   cycle  3:    0    9  -0.018   0.013    1.50  0.94     1.274   0.845
+    net    :    0    0   0.021   0.007   118.57  1.24
 
-  Estimated sys %error: 0.033%
-  Mean Chisq:           1.15
-  Resid cal PA ripple:  0.199 +/-  0.054 deg
+  Estimated sys %error: 0.016%
+  Mean Chisq:          59.91
+  Resid cal PA ripple:  0.256 +/-  0.055 deg
 
-    WR031_123_stokes.fits Stokes I,Q,U
-
- CATID  Tgt  Wave1   Wave2        %Q        %U   %Q_Err  %U_Err     %P       PA    %P_Err   PA_Err   Chisq Wavs Culls
-00000    0  4209.0  7271.0     1.4685   -2.4687  0.0023  0.0022   2.8725  150.373  0.0023    0.022     1.15  2943   41
-
+    WR097_123_stokes.fits Stokes I,Q,U
 ```
-At the top is listed the details of the calibration (also seen as "HISTORY" in the fits header).
-Then is listed the track popsition for each rawstokes image (forreference if one is found to be
-a problem).  Finally the statistics for each cycle of the observation is listed:
 The first two columns give the number of wavelengths that were automatically culled as
 uncorrected cosmic rays based on the comparison (possible whenever there are at least 3 cycles
 to allow "voting").  The second two columns give the deviation of the mean, which is an
 estimate of the systematic polarization baseline fluctuation, likely due to imperfect
 repeatability of the waveplate angle.  The third two columns list the mean chi-square for
-each rawstokes observation compared to the others after CR culling. The last line is the
-"net" over the three cycles: net culled is the number of wavelengths which were culled in
-more than one cycle (usually quite small for multicycle data).  These data are fairly good
-high S/N data: we have been seeing Sys Err typically no better than .03%.  However, if there
-is one rawstokes measurement, which has an elevated cull, sys error, and chisq, then, if desired,
-the data may be re-reduced leaving out this observation.  For instance, if cycle 1 h26 were bad:
+each rawstokes observation compared to the others after CR culling, whihc should be near 1.
+The last columns give the flux ratio of the two members of a waveplate position pair, which
+should also be near 1. The last line is the "net" over the three cycles.  These data exhibit
+a problem: mean chisq is very high, and the pair ratio for cycle 1 HW04 is far from 1.
+A look at he image sverifies that the signal for the first image was very low, likely due to a
+cloud.  This ruins the chisq comparison, which accounts for the large apparent chisq for cycle 2.
+This problem is remedied by rerun polfinalstokes leaving out the first image:
 
-```polfinalstokes.py WR031*h04*.fits WR031*h26_0[2-3].fits```
+```polfinalstokes.py WR097*h04_0[2-3]*.fits WR097*h26*.fits```
 
 ```
-  Observation: WR113_c0_123_23  Date: 20170808
+                culled      sys %err      mean chisq      pair f21
+         HW    04   26      04      26      04    26        04      26
+   cycle  1:    0    6   0.000   0.003    0.00  1.14     0.000   1.173
+   cycle  2:    2    6  -0.017  -0.006    2.59  1.63     1.227   0.835
+   cycle  3:    2    8   0.016   0.003    0.72  0.95     1.274   0.845
+    net    :    2    0   0.012   0.002    1.65  1.24
 
-                culled      sys %err     mean chisq
-         HW    04   26      04      26    04    26
-   cycle  1:   11    0   0.047   0.000  1.04  0.00
-   cycle  2:    7    9  -0.010   0.016  1.55  1.64
-   cycle  3:   12    9  -0.037  -0.016  1.06  0.93
-    net    :    0    9   0.020   0.012  1.22  1.28
+  Estimated sys %error: 0.008%
+  Mean Chisq:           1.45
+  Resid cal PA ripple:  0.249 +/-  0.049 deg
 
-  Estimated sys %error: 0.016%   Mean Chisq:   1.25
+    WR097_23_123_stokes.fits Stokes I,Q,U
 ```
-which now gives an improved systematic error.  The naming of the culled result now gives
-which cycles of each rawstokes are included, since they may be different.
+which now gives an improved chisq and systematic error.  The naming of the culled result now
+gives  which cycles of each rawstokes are included, since they may be different.
 
 #### 6. polcycles_assess.py.  Reduce multiple-cycle observation, cycle-by-cycle,
 
@@ -342,7 +357,24 @@ Filter     Q      Err         U      Err
 
 ### PG0900 Calibration Performance
 
-TBS
+The RSS spectropolarimetric calibration has been improved, starting with the PG0900 grating,
+by modelling the effect of the changing illumination of the RSS pupil during the SALT track.
+This is important for RSS because the waveplate is not in the collimated beam, so that
+the incidence angle on different parts of the waveplate varies with time over the track.
+See the wiki entry "The SPIE paper" for details of the modelling.  This modelling is not
+perfect, however, because of two effects that are not yet included: slit width, and a dependence
+on polarimetric position angle.  The calibration precision (repeatability) and accuracy are
+most easily seen through an effect known as the "PA ripple".  This PA wavelength dependence is
+not seen in science data, so it measures calibration accuracy, and its repeatability between
+cycles measures precision. See "accPA" in scirecal above, and "Resid cal PA ripple" in the
+polfinalstokes printouts. Calibration performance is best seen in long integrations on
+polarimetric standards, which have the best polarization signal-to-noise of any of our
+observations.  Figure 1 shows the a typical comparison between the old ("beta" calibration
+and the new one for HD298383, narrow slit.  Figure 2 shows a comparison between narrow-slit
+(1.25 arcsec) and wide slit (3 arcsec) for HD298383. Figure 3 compares the standard
+Hiltner 652 with telPA set to be 0 and optimal, 90 deg from the polarization PA.  Figure 3
+also shows the VLT FORS2 mean result for Hiltner 652, as the ultimate measure of accuracy
+(between SALT and VLT).
 
 <a name="release">
 
