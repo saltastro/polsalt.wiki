@@ -376,7 +376,7 @@ Hiltner 652 with telPA set to be 0 and optimal, 90 deg from the polarization PA.
 also shows the VLT FORS2 mean result for Hiltner 652, as the ultimate measure of accuracy
 (between SALT and VLT).
 
-| ![wiki_fig3](https://github.com/user-attachments/assets/ebf68126-df45-4e52-bd67-616b049bd3ef) | 
+| ![wiki_fig3_v2](https://github.com/user-attachments/assets/431d46c5-d9ad-4ea8-bb50-19d8468f469c) | 
 |:--:| 
 | Fig 3: compares the standard Hiltner 652 with telPA set to be 0 and optimal, 90 deg from the polarization PA. The VLT FORS2 mean result for Hiltner 652 is also shown, as the ultimate measure of accuracy between SALT and VLT. |
 
