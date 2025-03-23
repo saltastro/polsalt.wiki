@@ -369,7 +369,7 @@ not seen in science data, so it measures calibration accuracy, and its repeatabi
 cycles measures precision. See "accPA" in scirecal above, and "Resid cal PA ripple" in the
 polfinalstokes printouts. Calibration performance is best seen in long integrations on
 polarimetric standards, which have the best polarization signal-to-noise of any of our
-observations.  Figure 1 shows the a typical comparison between the old ("beta") calibration
+observations.  Figure 1 shows the typical comparison between the old ("beta") calibration
 and the new one for a HD298383 observation, narrow slit.
 
 |<img src="https://github.com/user-attachments/assets/e367378b-b29e-43d7-b299-ca64053f7a03" alt="wiki_fig1" width="450" height="450">|
