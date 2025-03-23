@@ -369,16 +369,35 @@ not seen in science data, so it measures calibration accuracy, and its repeatabi
 cycles measures precision. See "accPA" in scirecal above, and "Resid cal PA ripple" in the
 polfinalstokes printouts. Calibration performance is best seen in long integrations on
 polarimetric standards, which have the best polarization signal-to-noise of any of our
-observations.  Figure 1 shows the a typical comparison between the old ("beta" calibration
-and the new one for HD298383, narrow slit.  Figure 2 shows a comparison between narrow-slit
-(1.25 arcsec) and wide slit (3 arcsec) for HD298383. Figure 3 compares the standard
+observations.  Figure 1 shows the a typical comparison between the old ("beta") calibration
+and the new one for a HD298383 observation, narrow slit.
+|<img src="https://github.com/user-attachments/assets/e367378b-b29e-43d7-b299-ca64053f7a03" alt="wiki_fig1" width="450" height="450">|
+|:--:|
+| Fig 1: Compares old and new calibration for HD298383, narrow slit |
+|
+The main improvement is in the PA ripple, with a smaller change for % P.  Figure 2 shows a
+new-calibration comparison between the above narrow-slit (1.25 arcsec) observation and a wide
+slit observation (3 arcsec) for HD298383.
+| <img src="https://github.com/user-attachments/assets/bf7d3a3e-ecb9-4386-8e03-a3c3bb844093" alt="wiki_fig2" width="450" height="450"> |
+|:--:|
+| Fig 2: Compares the new calibration for a narrow and wide slit observation of HD298383 |
+|
+The remaining PA ripple is improved in the wide slit.  Figure 3 compares the standard
 Hiltner 652 with telPA set to be 0 and optimal, 90 deg from the polarization PA.  Figure 3
-also shows the VLT FORS2 mean result for Hiltner 652, as the ultimate measure of accuracy
-(between SALT and VLT).
-
-| <img src="https://github.com/user-attachments/assets/431d46c5-d9ad-4ea8-bb50-19d8468f469c" alt="wiki_fig3" width="500" height="500"> | 
-|:--:| 
-| Fig 3: compares the standard Hiltner 652 with telPA set to be 0 and optimal, 90 deg from the polarization PA. The VLT FORS2 mean result for Hiltner 652 is also shown, as the ultimate measure of accuracy between SALT and VLT. |
+also shows the VLT FORS2 mean result for Hiltner 652).
+| <img src="https://github.com/user-attachments/assets/fcdad9ea-04e9-4c21-a5d6-a66a98a85dec" alt="wiki_fig3" width="450" height="450"> |
+|:--:|
+| Fig 3: Compares the new calibration for standard Hiltner 652 with telPA set to be 0 and optimal,
+90 deg from the polarization PA. The VLT FORS2 mean result for Hiltner 652 is also shown. |
+|
+The small amount of PA ripple for telPA 0 is removed in the optimal PA result.  The comparison
+with VLT is the ultimate measure of accuracy (between SALT and VLT).  There is a 0.6 deg PA offset
+between the two, though for the three standards that have been reduced this way there is a standard
+deviation of the offset of 0.5 deg, so this is not yet considered significant.  There is also a
+small shape difference in % P, in the sense that SALT drops off by about 0.13% (3 parts in 100)
+at the ends.  This systematic offset is a subject for future investigation.  In summary, the very
+best calibration results will be obtained through a wide slit and with telPA set to be 90 deg
+different from the polarization PA.
 
 
 <a name="release">
