@@ -374,7 +374,7 @@ and the new one for a HD298383 observation, narrow slit.
 
 |<img src="https://github.com/user-attachments/assets/e367378b-b29e-43d7-b299-ca64053f7a03" alt="wiki_fig1" width="450" height="450">|
 |:--:|
-| Fig 1: Compares old and new calibration for HD298383, narrow slit                               |
+| Fig 1: Compares old and new calibration for HD298383, narrow slit |
 
 The main improvement is in the PA ripple, with a smaller change for % P.  Figure 2 shows a
 new-calibration comparison between the above narrow-slit (1.25 arcsec) observation and a wide
@@ -382,7 +382,7 @@ slit observation (3 arcsec) for HD298383.
 
 | <img src="https://github.com/user-attachments/assets/bf7d3a3e-ecb9-4386-8e03-a3c3bb844093" alt="wiki_fig2" width="450" height="450"> |
 |:--:|
-| Fig 2: Compares the new calibration for a narrow and wide slit observation of HD298383          |
+| Fig 2: Compares the new calibration for a narrow and wide slit observation of HD298383 |
 
 The remaining PA ripple is improved in the wide slit.  Figure 3 compares the standard Hiltner 652 with telPA set to be 0 and optimal, 90 deg from the polarization PA.  Figure 3 also shows the VLT FORS2 mean result for Hiltner 652.
 
