@@ -6,5 +6,5 @@ Welcome to the polsalt wiki!
 * [[Create Calibration files]]
 * [[Linear Polarization Reduction: Beta version]]
 * [[Linear Polarization Reduction: Gamma version]]
-
+  * Trouble shooting tips or FAQ: [[Gamma trouble shooting tips]]
 * [[The SPIE paper: Investigating the pupil dependence of the polarimetric sensitivity on SALT]]
