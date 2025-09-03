@@ -13,9 +13,10 @@ _The Gamma version includes the PG0900 support for the new calibrations and now 
   * **Gamma version:** Download the polsalt-run_gamma.sh [here](https://cloudcape.saao.ac.za/index.php/s/ONJvtDWJknAl8Bs)
 * Once in the Docker container, you will find the polsalt directory, and this is where the software is installed.
 * Run the following command: 
-`cp /polsalt/scripts/reducepoldata_sc.py /polsalt/scripts/personal/reducepoldata_sc.py` 
-  * **Important note:** The reducepoldata_sc.py script is the main reduction script of the software and users sometimes need to edit this script. With the above command the user creates a copy of this file and can edit it in a separate folder (/polsalt/scripts/personal/). Your own code can also be placed here.
-* To run the polSALT software on your data, use the following: `python polsalt/scripts/personal/reducepoldata_sc.py /pysalt/YYYYMMDD` 
+  * **Beta version:** `cp /polsalt/scripts/reducepoldata_sc.py /polsalt/scripts/personal/reducepoldata_sc.py` 
+  * **Gamma version:** `cp /polsalt/scripts/reducepoldata_gamma.py /polsalt/scripts/personal/reducepoldata_gamma.py` 
+  * **Important note:** The reducepoldata_XX.py script is the main reduction script of the software and users sometimes need to edit this script. With the above command the user creates a copy of this file and can edit it in a separate folder (/polsalt/scripts/personal/). Your own code can also be placed here.
+* To run the polSALT software on your data, use the following: `python polsalt/scripts/personal/reducepoldata_XX.py /pysalt/YYYYMMDD`, where XX references the Beta or Gamma script  
   * Note that /pysalt in the above command is a symbolic link pointing the docker to the user's data folder.
  
 # Installation on Mac:
