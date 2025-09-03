@@ -16,7 +16,7 @@ _The Gamma version includes the PG0900 support for the new calibrations and now 
   * **Beta version:** `cp /polsalt/scripts/reducepoldata_sc.py /polsalt/scripts/personal/reducepoldata_sc.py` 
   * **Gamma version:** `cp /polsalt/scripts/reducepoldata_gamma.py /polsalt/scripts/personal/reducepoldata_gamma.py` 
   * **Important note:** The reducepoldata_XX.py script is the main reduction script of the software and users sometimes need to edit this script. With the above command the user creates a copy of this file and can edit it in a separate folder (/polsalt/scripts/personal/). Your own code can also be placed here.
-* To run the polSALT software on your data, use the following: `python polsalt/scripts/personal/reducepoldata_XX.py /pysalt/YYYYMMDD`, where XX references the Beta or Gamma script  
+* To run the polSALT software on your data, use the following: `python polsalt/scripts/personal/reducepoldata_XX.py /pysalt/YYYYMMDD`, where XX refers to either the Beta or Gamma version of the script  
   * Note that /pysalt in the above command is a symbolic link pointing the docker to the user's data folder.
  
 # Installation on Mac:
